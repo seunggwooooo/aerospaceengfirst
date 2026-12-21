@@ -24,6 +24,7 @@
 - `01-python-math.pdf` 등: 본문 + 부록(예제 코드 전문)
 - `01-python-math-풀이.pdf` 등: 풀이 코드만 따로 (먼저 열지 말 것)
 - `00-전체-합본(풀이 제외).pdf`: 안내와 모든 교재를 한 파일로
+- `분야별-1-코딩.pdf`, `분야별-2-ML.pdf`, `분야별-3-해석.pdf`: 같은 내용을 **코딩 / ML / 해석** 세 분야로 다시 묶은 판 (코딩·ML은 풀이 PDF 별도, `tools/build_area_pdfs.py`로 생성)
 
 교재를 고친 뒤 다시 만들려면: `python tools/build_pdfs.py --fonts <한글 폰트 폴더>` (`pip install markdown pygments playwright`, `playwright install chromium` 필요)
 
