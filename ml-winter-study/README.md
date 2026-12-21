@@ -18,6 +18,15 @@
 
 3월 첫 주는 **완충 기간**이다. 밀린 장을 끝내거나 프로젝트 실험을 하나 더 돌린다. 설 연휴가 낀 주는 분량을 절반으로 줄이고 그다음 주로 넘긴다.
 
+## PDF로 읽기
+
+[`pdf/`](pdf/) 폴더에 교재별 PDF가 있다 (휴대폰에서 읽기 좋은 A5 크기).
+- `01-python-math.pdf` 등: 본문 + 부록(예제 코드 전문)
+- `01-python-math-풀이.pdf` 등: 풀이 코드만 따로 (먼저 열지 말 것)
+- `00-전체-합본(풀이 제외).pdf`: 안내와 모든 교재를 한 파일로
+
+교재를 고친 뒤 다시 만들려면: `python tools/build_pdfs.py --fonts <한글 폰트 폴더>` (`pip install markdown pygments playwright`, `playwright install chromium` 필요)
+
 ## 각 교재의 구성
 
 ```
