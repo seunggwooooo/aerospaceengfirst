@@ -1,0 +1,11 @@
+out/
+runs/
+results/
+yolo_data/
+yolo_fake/
+fake_dust/
+mlflow.db
+mlruns/
+*.pt
+.venv/
+__pycache__/
