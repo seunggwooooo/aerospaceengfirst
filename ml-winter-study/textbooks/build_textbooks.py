@@ -26,8 +26,9 @@ def style(font_dir):
     faces = ""
     if font_dir:
         fd = Path(font_dir).resolve()
-        for fam, stem in [("BodyKR", "NotoSansKR"), ("CodeKR", "NanumGothicCoding")]:
-            for w in (400, 700):
+        for fam, stem, weights in [("BodyKR", "NotoSansKR", (400, 700)), ("CodeKR", "NanumGothicCoding", (400, 700)),
+                                   ("HeadKR", "NotoSerifKR", (600, 700))]:
+            for w in weights:
                 f = fd / f"{stem}-{w}.ttf"
                 if f.exists():
                     faces += f"@font-face{{font-family:{fam};src:url('{f.as_uri()}');font-weight:{w};}}\n"
@@ -75,6 +76,66 @@ p.cap { text-align: center; font-size: 8.2pt; color: #4a5566; margin-top: 0; bre
 .toc li.ch { font-weight: 700; margin-top: .5em; }
 .toc li.sec { padding-left: 1.2em; font-size: 8.6pt; color: #333; font-weight: 400; }
 """ + FMT.get_style_defs(".hl")
+
+
+# 교과서 2 전용 테마: 학술지 지면(흰 바탕, 먹색 본문, 울트라마린 강조 하나)을 한국어 인쇄용으로 옮긴 것.
+# 상자는 왼쪽 굵은 띠 없이 평평한 옅은 색 + 가는 테두리로만 구분하고, 새 요소(절차·흔한 실수·MATLAB 비교·
+# 곁가지·코드 조각)는 색과 제목 표지로 한눈에 갈리게 한다.
+THEME_JOURNAL = """
+body { color: #14110f; }
+h1, h2, h3, .cover .title, .toc h1.tt { font-family: HeadKR, 'Noto Serif KR', serif; }
+h1 { color: #14110f; border-bottom: 1px solid #14110f; font-weight: 700; }
+h1 .chno { color: #1d2bd8; letter-spacing: normal; font-family: BodyKR, sans-serif; font-weight: 700; font-size: 9.5pt; }
+h2 { color: #14110f; font-weight: 700; border-bottom: .5px solid #d6d3cc; padding-bottom: 1mm; }
+h3 { color: #1d2bd8; font-family: BodyKR, sans-serif; }
+a { color: #1d2bd8; }
+th { background: #f1f0ec; }
+th, td { border-color: #d6d3cc; }
+code { background: #f1f0ec; }
+pre, .hl pre { background: #f8f7f4; border: 1px solid #e2dfd8; border-left: 1px solid #e2dfd8; }
+.cover .vol { color: #1d2bd8; letter-spacing: normal; font-weight: 700; }
+.cover .title { color: #14110f; font-size: 22pt; }
+.cover .sub { color: #4a4640; }
+.cover { border-top: 1px solid #14110f; }
+.admonition { border-width: 1px; border-radius: 3px; }
+.admonition-title { font-size: 8.9pt; }
+.admonition.definition { background: #f4f5fe; border-color: #c7ccf6; }
+.admonition.definition .admonition-title { color: #1d2bd8; }
+.admonition.theorem { background: #f7f6f3; border-color: #d6d3cc; }
+.admonition.example { background: #f4f8f3; border-color: #cbdcc8; }
+.admonition.warning { background: #fdf6eb; border-color: #ead3a6; }
+.admonition.warning .admonition-title { color: #8a5a00; }
+.admonition.note { background: #ffffff; border-color: #cfccc4; border-style: solid; }
+/* 새 요소 */
+.admonition.procedure { background: #eef0fe; border-color: #1d2bd8; }
+.admonition.procedure .admonition-title { color: #1d2bd8; }
+.admonition.procedure ol { counter-reset: step; list-style: none; padding-left: 0; }
+.admonition.procedure ol > li { counter-increment: step; position: relative; padding-left: 7mm; margin: .35em 0; }
+.admonition.procedure ol > li::before { content: counter(step); position: absolute; left: 0; top: .1em; width: 4.6mm; height: 4.6mm;
+  border-radius: 50%; background: #1d2bd8; color: #fff; font-size: 7.2pt; font-weight: 700; line-height: 4.6mm; text-align: center; }
+.admonition.procedure ol > li ul { list-style: disc; padding-left: 1.2em; }
+.admonition.mistake { background: #fdf2f1; border-color: #e3b3ad; }
+.admonition.mistake .admonition-title { color: #a3261a; }
+.admonition.mistake .hl::before { display: block; width: fit-content; margin-top: .4em; font-size: 7pt; font-weight: 700; padding: 0 6px;
+  border-radius: 2px 2px 0 0; font-family: BodyKR, sans-serif; line-height: 1.6; }
+.admonition.mistake .hl pre { margin-top: 0; border-top-left-radius: 0; }
+.admonition.mistake .hl:nth-of-type(1)::before { content: "✗ 틀림"; color: #fff; background: #a3261a; }
+.admonition.mistake .hl:nth-of-type(2)::before { content: "✓ 고침"; color: #fff; background: #1f6b3a; }
+.admonition.mistake .hl:nth-of-type(1) pre { border-color: #e3b3ad; background: #fffafa; }
+.admonition.mistake .hl:nth-of-type(2) pre { border-color: #a9cfb4; background: #f7fcf8; }
+.admonition.mistake table { background: #fff; }
+.admonition.matlab { background: #f1f6f8; border-color: #b5cfd9; }
+.admonition.matlab .admonition-title { color: #0e5870; }
+.admonition.matlab .admonition-title::before { content: "MATLAB ↔ Python"; display: inline-block; margin-right: 6px; padding: 0 5px;
+  font-size: 7pt; color: #fff; background: #0e5870; border-radius: 2px; vertical-align: .1em; }
+.admonition.aside { background: #fff; border: 1px dashed #b9b4aa; font-size: 8.7pt; color: #3d3a35; }
+.admonition.aside .admonition-title { color: #6b665c; }
+p.fragment-tag { display: inline-block; margin: .7em 0 -1px; padding: 1px 7px; font-size: 7.4pt; line-height: 1.5; text-align: left;
+  color: #6a4d00; background: #fff3cc; border: 1px solid #e6cf85; border-bottom: none; border-radius: 3px 3px 0 0; }
+p.fragment-tag code { background: none; font-size: 7.2pt; padding: 0; }
+p.fragment-tag + .hl pre, p.fragment-tag + pre { border-color: #e6cf85; border-top-left-radius: 0; margin-top: 0; }
+"""
+THEMES = {"2-ml": THEME_JOURNAL}
 
 
 def isolate_display_math(text):
@@ -198,6 +259,7 @@ def main():
             if not chapter_files(book):
                 continue
             body, assets = page_html(book)
+            css = style(a.fonts) + THEMES.get(book, "")
             name = f"교과서{book[0]}-{title.split(':')[0].replace(' ', '_')}.pdf"
             render(page, book, body, assets, css, out / name, title); print("완료:", name)
             sol = HERE / book / "solutions.md"

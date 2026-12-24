@@ -18,4 +18,4 @@ python figures/make_figures.py --font <NotoSansKR-Regular.ttf 경로>      # 그
 python build_textbooks.py --fonts <한글 폰트 폴더> --out ../pdf
 ```
 
-폰트 폴더에는 `NotoSansKR-400.ttf`, `NotoSansKR-700.ttf`, `NanumGothicCoding-400.ttf`, `NanumGothicCoding-700.ttf`가 있어야 한다. 수식은 `assets/`의 KaTeX(오프라인)로 렌더링한다.
+폰트 폴더에는 `NotoSansKR-400.ttf`, `NotoSansKR-700.ttf`, `NanumGothicCoding-400.ttf`, `NanumGothicCoding-700.ttf`가 있어야 한다. 수식은 `assets/`의 KaTeX(오프라인)로 렌더링한다. 교과서 2의 제목 글꼴은 `NotoSerifKR-600.ttf`, `NotoSerifKR-700.ttf`(없으면 고딕으로 대체)이고, 교과서 2만 `build_textbooks.py`의 `THEME_JOURNAL` 테마(절차·흔한 실수·MATLAB 비교·곁가지·코드 조각 상자)를 쓴다.
